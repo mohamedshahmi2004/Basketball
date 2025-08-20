@@ -1,0 +1,116 @@
+ :root {
+      --bg: #0f1222;
+      --card: #151936;
+      --muted: #aab0d5;
+      --text: #eef0ff;
+      --accent: #7c9cff;
+      --accent-2: #43d6b9;
+      --danger: #ff6b6b;
+      --ring: rgba(124,156,255,.45);
+      --shadow: 0 10px 25px rgba(0,0,0,.35);
+    }
+    [data-theme="light"]{
+      --bg: #f5f7ff;
+      --card: #ffffff;
+      --muted: #5a6287;
+      --text: #0e1330;
+      --accent: #3c63ff;
+      --accent-2: #0cb394;
+      --danger: #e5484d;
+      --ring: rgba(60,99,255,.25);
+      --shadow: 0 8px 18px rgba(16,24,40,.10);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(124,156,255,.12), transparent 60%),
+                  radial-gradient(1200px 700px at 110% 20%, rgba(67,214,185,.10), transparent 60%),
+                  var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+    /* NAV */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(8px);
+      background: color-mix(in oklab, var(--bg) 80%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--muted) 25%, transparent);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: .3px; }
+    .logo { width: 36px; height: 36px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center; box-shadow: var(--shadow);}
+    .logo svg { width: 22px; height: 22px; fill: white; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn { border: 1px solid color-mix(in oklab, var(--muted) 30%, transparent); background: color-mix(in oklab, var(--card) 92%, transparent); color: var(--text); border-radius: 14px; padding: 10px 14px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; box-shadow: var(--shadow); }
+    .btn:hover { outline: 2px solid var(--ring); }
+
+    /* HERO */
+    .hero { padding: 32px 24px 8px; }
+    .hero h1 { font-size: clamp(26px, 3.4vw, 44px); line-height: 1.15; margin: 8px 0 10px; }
+    .hero p { margin: 0; color: var(--muted); max-width: 800px; }
+
+    /* CONTROLS */
+    .controls { margin-top: 18px; display: grid; grid-template-columns: 1.3fr repeat(3, 1fr) auto; gap: 12px; }
+    .input, select { width: 100%; border-radius: 14px; border: 1px solid color-mix(in oklab, var(--muted) 30%, transparent); background: var(--card); color: var(--text); padding: 12px 14px; outline: none; }
+    .input:focus, select:focus { outline: 2px solid var(--ring); }
+    .chip { font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--muted) 35%, transparent); background: color-mix(in oklab, var(--card) 90%, transparent); color: var(--muted); }
+
+    /* GRID */
+    .grid { margin-top: 24px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card { grid-column: span 4; background: var(--card); border: 1px solid color-mix(in oklab, var(--muted) 30%, transparent); border-radius: 22px; padding: 16px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    @media (max-width: 1024px) { .card { grid-column: span 6; } .controls { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .card { grid-column: span 12; } }
+
+    .player-top { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 60px; height: 60px; border-radius: 18px; background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 70%, #fff 0%), color-mix(in oklab, var(--accent-2) 70%, #fff 0%)); display: grid; place-items: center; font-weight: 800; color: white; letter-spacing: .5px; }
+    .player-name { font-size: 18px; font-weight: 800; margin: 0; }
+    .meta { font-size: 13px; color: var(--muted); }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 4px; }
+    .stat { background: color-mix(in oklab, var(--card) 88%, transparent); padding: 10px; border-radius: 14px; text-align: center; border: 1px dashed color-mix(in oklab, var(--muted) 25%, transparent); }
+    .stat .label { display: block; font-size: 11px; color: var(--muted); }
+    .stat .value { font-weight: 900; font-size: 18px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag { font-size: 11px; padding: 6px 8px; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--muted) 30%, transparent); color: var(--muted); }
+
+    .card-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+    .card-actions .btn { padding: 8px 12px; border-radius: 12px; }
+
+    .fav { position: absolute; top: 10px; right: 10px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; background: color-mix(in oklab, var(--card) 92%, transparent); border: 1px solid color-mix(in oklab, var(--muted) 30%, transparent); cursor: pointer; }
+    .fav svg { width: 18px; height: 18px; fill: color-mix(in oklab, var(--muted) 60%, transparent); }
+    .fav.active { outline: 2px solid var(--ring); }
+    .fav.active svg { fill: var(--accent-2); }
+
+    /* SECTION TITLES */
+    .section-title { display: flex; align-items: baseline; justify-content: space-between; margin-top: 36px; }
+    .section-title h2 { margin: 0; font-size: clamp(18px, 2.6vw, 28px); }
+    .section-title p { margin: 4px 0 0; color: var(--muted); }
+
+    /* SCHEDULE */
+    .table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+    .table th, .table td { border-bottom: 1px solid color-mix(in oklab, var(--muted) 25%, transparent); padding: 12px 14px; text-align: left; }
+    .table th { font-size: 13px; color: var(--muted); background: color-mix(in oklab, var(--card) 95%, transparent); }
+    .table tr:last-child td { border-bottom: none; }
+
+    /* MODAL */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal { width: min(780px, 96vw); background: var(--card); border-radius: 20px; border: 1px solid color-mix(in oklab, var(--muted) 30%, transparent); box-shadow: var(--shadow); overflow: hidden; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid color-mix(in oklab, var(--muted) 25%, transparent); }
+    .modal-body { padding: 18px; display: grid; grid-template-columns: 220px 1fr; gap: 16px; }
+    .modal-body .avatar { width: 200px; height: 200px; border-radius: 26px; font-size: 44px; }
+    .close-x { border: none; background: transparent; color: var(--muted); font-size: 22px; cursor: pointer; }
+    @media (max-width: 720px) { .modal-body { grid-template-columns: 1fr; } .modal-body .avatar{ width: 150px; height: 150px; font-size: 36px; } }
+
+    /* CONTACT */
+    form { display: grid; gap: 12px; }
+    label { font-weight: 700; font-size: 14px; }
+    textarea { min-height: 120px; }
+
+    /* FOOTER */
+    footer { margin: 40px 0 60px; color: var(--muted); text-align: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid color-mix(in oklab, var(--muted) 30%, transparent); padding: 8px 12px; border-radius: 999px; }
